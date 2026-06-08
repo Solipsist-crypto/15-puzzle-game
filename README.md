@@ -90,15 +90,28 @@ FifteenPuzzle/
 
 ## Як запустити вручну
 
-```powershell
-cd d:\Paru\4семест\Курсова\FifteenPuzzle
-if (!(Test-Path bin)) { New-Item -ItemType Directory -Path bin | Out-Null }
-javac -encoding UTF-8 -d bin -cp "lib\sqlite-jdbc-3.45.0.0.jar" src\model\*.java src\database\*.java src\view\*.java src\controller\*.java
-java -cp "bin;lib\sqlite-jdbc-3.45.0.0.jar;lib\slf4j-api-2.0.9.jar;lib\slf4j-simple-2.0.9.jar" controller.Main
-```
+1. **Клонуйте репозиторій:**
+   ```bash
+   git clone https://github.com/your-username/FifteenPuzzle.git
+   cd FifteenPuzzle
+   ```
 
-Запустіть тести:
-```powershell
-java -cp bin TestRunner
-```
+2. **Компіляція проєкту:**
+   Для Windows (PowerShell):
+   ```powershell
+   if (!(Test-Path bin)) { New-Item -ItemType Directory -Path bin }
+   javac -encoding UTF-8 -d bin -cp "lib/*" src/model/*.java src/database/*.java src/view/*.java src/controller/*.java
+   ```
 
+3. **Запуск гри:**
+   ```powershell
+   java -cp "bin;lib/*" controller.Main
+   ```
+
+4. **Запуск тестів:**
+   ```powershell
+   javac -encoding UTF-8 -d bin -cp "bin;lib/*" test/*.java
+   java -cp "bin;lib/*" TestRunner
+   ```
+   *(Примітка: Переконайтеся, що всі необхідні бібліотеки знаходяться в папці `lib/`)*
+```
